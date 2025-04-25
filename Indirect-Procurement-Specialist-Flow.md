@@ -41,20 +41,14 @@ sequenceDiagram
     IPS ->> IPS: Periodic spend analysis & category mgmt
 ```
 
-| #  | Step (Actor → Actor)              | Purpose                                                                                                                         |
-|----|-----------------------------------|---------------------------------------------------------------------------------------------------------------------------------|
-| 1  | Month-End Scheduler → ERP/AP      | Kicks off the routine reporting cycle by requesting fresh transactional data.                                                   |
-| 2  | ERP/AP → Analyst                  | Delivers raw purchase orders, invoices, and inventory records for the period.                                                   |
-| 3  | Analyst (self-loop)               | Cleans, deduplicates, and standardises data—e.g., fixing supplier-name mismatches, classifying spend.                           |
-| 4  | Analyst → BI                      | Loads the curated dataset into BI or analytics tools, building a reusable data model.                                           |
-| 5  | BI → Analyst                      | Returns auto-refreshed dashboards showing spend, savings, inventory turns, and other KPIs.                                      |
-| 6  | SSM → Analyst                     | Sourcing Manager asks for a deep-dive (e.g., “Where can we save 5 % next quarter?”).                                            |
-| 7  | Analyst → SSM                     | Supplies opportunity analysis: Pareto charts, should-cost models, consolidation ideas.                                          |
-| 8  | SSM → Buyer                       | Converts insights into actions—launches an RFP, changes contract terms, or shifts volume.                                       |
-| 9  | Buyer → Supplier                  | Conducts negotiations or amends purchase orders per the sourcing plan.                                                          |
-| 10 | Supplier → Buyer                  | Confirms new pricing, lead times, service levels.                                                                               |
-| 11 | Buyer → Analyst                   | Feeds back finalised terms so savings can be tracked versus baseline.                                                           |
-| 12 | Analyst → Finance                 | Sends projected cost-savings figures, linking them to GL accounts/budget lines.                                                 |
-| 13 | Finance → Analyst                 | Confirms that savings hit the P&L, closing the financial validation loop.                                                       |
-| 14 | Analyst → Exec                    | Issues a concise monthly report: total spend, realised savings, supplier risk hot-spots.                                        |
-| 15 | Exec → Analyst                    | Leadership asks follow-up questions or commissions new analyses, restarting the cycle.                                          |
+| Step | Phase                   | What’s going on & why it matters                                                                                           |
+|------|-------------------------|----------------------------------------------------------------------------------------------------------------------------|
+| 1-2  | Requirement gathering   | Stakeholder and IPS nail down specs so “nice-to-have” doesn’t sneak in as “must-have.”                                     |
+| 3-6  | Requisition & validation| The e-procurement platform enforces data completeness; IPS keeps bad or duplicate requests from entering the funnel.       |
+| 7-9  | Budget / policy approval| Automatic routing to budget holders and Finance prevents maverick spend.                                                   |
+| 10-14| Sourcing path chosen    | If there’s a contract, IPS can order instantly; otherwise they run an RFQ/RFP and negotiate—big savings lever.             |
+| 15-18| PO creation & order     | A clean PO captures negotiated terms and locks pricing, delivery dates, and T&Cs.                                         |
+| 19-21| Delivery & receipt      | Stakeholder confirms they actually got what they asked for—critical for spend compliance on intangible services.           |
+| 22-25| Invoice & payment       | 3-way match (PO, receipt, invoice) stops over-billing and errors; AP pays only when everything aligns.                     |
+| 26   | Continuous improvement  | IPS reviews spend, consolidates suppliers, and launches new sourcing waves to drive further savings and compliance.        |
+
