@@ -162,3 +162,129 @@ sequenceDiagram
     %% === 4 – Reporting & Handoff ===============================
     Agency   ->> Client      : Weekly report (results & next steps)
 ```
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant App/UI
+    participant Orchestrator
+    participant Retrieval/Vectors
+    participant LLM
+    participant Post-Processor
+    participant Human-Reviewer
+    User->>App/UI: Prompt / Action
+    App/UI->>Orchestrator: API call + metadata
+    Orchestrator->>Retrieval/Vectors: Search relevant context
+    Retrieval/Vectors-->>Orchestrator: Context snippets
+    Orchestrator->>LLM: Prompt ⨁ Context
+    LLM-->>Post-Processor: Draft output
+    Post-Processor-->>App/UI: Cleaned, cited draft
+    App/UI-->>Human-Reviewer: Display for review
+    Human-Reviewer-->>App/UI: Approve / edit / reject
+    App/UI-->>Orchestrator: Feedback signals
+
+```
+
+```mermaid
+sequenceDiagram
+    participant Team
+    participant Platform
+    participant Channel
+    participant Prospect
+
+    Team ->> Platform: Load leads & set cadence
+    loop Automated Outreach
+        Platform ->> Prospect: Touch via Channel
+        alt Prospect replies
+            Prospect ->> Platform: Response
+            Platform ->> Team: Alert & stop automation
+        else No reply
+            Platform ->> Platform: Wait until next step
+        end
+    end
+    Team ->> Prospect: 1-to-1 follow-up
+    Platform ->> Team: Analytics & optimisation
+```
+
+## Hey Reach
+
+```mermaid
+
+sequenceDiagram
+    participant Manager
+    participant HeyReach
+    participant LinkedIn
+    participant Lead
+
+    Manager ->> HeyReach: Import profile URLs
+    Manager ->> HeyReach: Start multi-account campaign
+    HeyReach ->> LinkedIn: Sender A – Connect invite
+    LinkedIn -->> HeyReach: Invite accepted
+    HeyReach ->> LinkedIn: Sender A – Welcome message
+    Lead ->> HeyReach: Reply
+    HeyReach ->> Manager: Unified Inbox notification
+    Manager ->> Lead: Respond as Sender A
+    Note over HeyReach: Parallel sends via Sender B…N
+
+```
+
+## Outreach.io
+
+```mermaid
+
+sequenceDiagram
+    participant SDR
+    participant Outreach
+    participant CRM
+    participant AE
+    participant Prospect
+
+    SDR ->> Outreach: Enroll lead in sequence
+    Outreach ->> Prospect: Email #1
+    Outreach ->> SDR: Task – Call
+    SDR ->> Outreach: Complete call
+    Outreach ->> Prospect: Email #2 (AI-optimised)
+    Prospect ->> Outreach: Reply
+    Outreach ->> CRM: Create opportunity
+    Outreach ->> AE: Assign follow-up
+    AE ->> Prospect: Continue engagement
+    Outreach ->> AE: Deal AI insights
+```
+
+## Apollo.io
+
+```mermaid
+sequenceDiagram
+    participant SDR
+    participant Apollo
+    participant Prospect
+
+    SDR ->> Apollo: Search DB & add leads
+    Apollo ->> Prospect: Email #1
+    Apollo ->> SDR: Task – Call tomorrow
+    SDR ->> Apollo: Log call (no answer)
+    Apollo ->> Prospect: Email #2
+    Prospect ->> Apollo: Positive reply
+    Apollo ->> SDR: Notify & create CRM task
+
+```
+
+## Reply.io
+
+```mermaid
+sequenceDiagram
+    participant Rep as Sales Rep
+    participant Reply as Reply.io
+    participant Prospect
+
+    Rep ->> Reply: Import prospects
+    Rep ->> Reply: Launch multichannel sequence
+    Reply ->> Prospect: Email #1
+    Prospect -->> Reply: (no reply)
+    Reply ->> Prospect: LinkedIn connect
+    Prospect -->> Reply: Accepts
+    Reply ->> Prospect: Email #2
+    Prospect ->> Reply: Positive reply
+    Reply ->> Rep: Alert & stop sequence
+    Rep ->> Prospect: Personal follow-up
+```
