@@ -124,3 +124,41 @@ Feedback loop | Edits, rejections, and usage stats flow back to the AI team to t
 <p><strong>Bottom line:</strong> Whether a doctor, banker, marketer, or city clerk is using it, a modern B2B GenAI SaaS follows the <em>same spine</em>:<br>
 1️⃣ secure data ingest → 2️⃣ retrieval-augmented or fine-tuned LLM generation → 3️⃣ human verification → 4️⃣ continuous monitoring and improvement.</p>
 <p>Master that pattern once, and you can tailor it to virtually any vertical by swapping in the right domain data, regulatory controls, and UX veneer.</p></body></html>
+
+
+```mermaid
+sequenceDiagram
+    %% === 1 – Define ICP & Build Lists ============================
+    participant Client
+    participant Agency
+    participant DataTool as Data Tools
+    participant Platform as Engagement Platform
+    participant Prospect
+    participant CRM as CRM / Reporting
+
+    Client  ->>  Agency      : Share ICP answers & targeting criteria
+    Agency  ->>  DataTool    : Pull & enrich contacts
+    DataTool -->> Agency     : Hyper-targeted prospect list
+    Agency  ->>  Platform    : Upload list + segment tags
+
+    %% === 2 – Craft Personalized Sequences ======================
+    Agency  ->>  Platform    : Create multi-touch sequence
+    Platform->>  Prospect    : Touch #1 (email / LinkedIn / call)
+
+    loop Until reply or sequence ends
+        Prospect --x Platform : No response
+        Platform ->> Prospect : Next scheduled touch
+    end
+
+    Prospect  ->> Platform   : Positive reply
+    Platform  ->> CRM        : Log response & meeting booked
+
+    %% === 3 – Optimize & Scale ==================================
+    CRM      ->> Agency      : Performance data (opens, replies, meetings)
+    Agency   ->> Agency      : Analyse best-converting segments
+    Agency   ->> Platform    : Refine targeting & messaging
+    Platform ->> Prospect    : Scaled outreach to high-fit segments
+
+    %% === 4 – Reporting & Handoff ===============================
+    Agency   ->> Client      : Weekly report (results & next steps)
+```
