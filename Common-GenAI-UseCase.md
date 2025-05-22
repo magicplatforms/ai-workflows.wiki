@@ -125,7 +125,7 @@ Feedback loop | Edits, rejections, and usage stats flow back to the AI team to t
 1️⃣ secure data ingest → 2️⃣ retrieval-augmented or fine-tuned LLM generation → 3️⃣ human verification → 4️⃣ continuous monitoring and improvement.</p>
 <p>Master that pattern once, and you can tailor it to virtually any vertical by swapping in the right domain data, regulatory controls, and UX veneer.</p></body></html>
 
-
+## Neil
 ```mermaid
 sequenceDiagram
     %% === 1 – Define ICP & Build Lists ============================
@@ -163,6 +163,8 @@ sequenceDiagram
     Agency   ->> Client      : Weekly report (results & next steps)
 ```
 
+## Generic GenAI
+
 ```mermaid
 sequenceDiagram
     participant User
@@ -184,7 +186,7 @@ sequenceDiagram
     App/UI-->>Orchestrator: Feedback signals
 
 ```
-
+## Generic Sales
 ```mermaid
 sequenceDiagram
     participant Team
