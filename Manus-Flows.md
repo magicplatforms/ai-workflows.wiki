@@ -110,30 +110,4 @@ sequenceDiagram
 
 Manus’s architecture can be replicated using open-source components. For the AI core, developers can use a fine-tuned **CodeActAgent** model (built on Mistral 7B) that is optimized for generating and following Python tool commands. The agent’s tools run inside a Docker-container sandbox – an isolated Ubuntu environment with Python, Node, and a headless browser (using Playwright) installed for web automation. An orchestration framework like **LangChain** serves as the loop controller, feeding context to the LLM, capturing its code outputs, executing them in the sandbox (via shell commands, browser actions, etc.), and then supplying the results back into the LLM’s context. In practice, developers must carefully integrate all these pieces (LLM, sandbox, tools, planner, memory store) and apply robust prompting and safeguards – essentially re-creating Manus’s coordination logic – to approach the same level of autonomous reliability.
 
-```mermaid
-sequenceDiagram
-    title Open-Source Replication Pipeline
-    actor Dev as "Developer"
-    participant Orchestrator as "Agent Orchestrator (LangChain)"
-    participant LLM as "LLM Core (CodeActAgent)"
-    participant Docker as "Docker Sandbox"
-    participant Browser as "Headless Browser (Playwright)"
-    actor User
-    == Setup Phase ==
-    Dev -> LLM: Fine-tune or load CodeActAgent (Mistral 7B model)
-    Dev -> Docker: Set up isolated Linux environment (Ubuntu + tools)
-    Dev -> Orchestrator: Integrate LLM and tools into agent loop
-    Orchestrator --> Dev: System initialized (ready to run)
-    == Execution Phase ==
-    User -> Orchestrator: User query / task
-    Orchestrator -> LLM: System prompt + user query
-    LLM --> Orchestrator: Tool action (code/command)
-    Orchestrator -> Docker: Execute action in sandbox
-    Docker -> Browser: *If web access:* launch headless browser & fetch page
-    Browser --> Docker: Page content / result
-    Docker --> Orchestrator: Output / observation
-    Note over Orchestrator,LLM: Orchestrator feeds the result back into the LLM (loop repeats for next action)
-    Orchestrator -> User: Final answer returned
-```
-
 **Sources:** Manus’s design can be recreated with a CodeActAgent LLM, Docker for sandboxing, Playwright for browser control, and LangChain for orchestration. The CodeActAgent (fine-tuned Mistral 7B) provides an open-source reasoning model for tool use. A Docker-based environment with Python, Node, and headless browser (Playwright) mirrors Manus’s cloud tools setup. LangChain or similar logic handles the agent loop, routing LLM outputs to tool executions and back. Developers must tie together these components and implement Manus’s planning/memory mechanisms to achieve comparable autonomy.
